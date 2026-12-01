@@ -39,8 +39,7 @@ Every release on the [Releases page](../../releases) has:
 |---|---|
 | `SentinelHost.exe` | Sentinel Host for **Windows** (10 or 11, 64-bit) |
 | `SentinelHost-linux-x64` | Sentinel Host for **Linux** (64-bit, Ubuntu / Debian / Fedora and other glibc distributions) |
-| `sentinel-framework-<version>.zip` | The Sentinel framework resources, signed. Sentinel Host downloads it for you; you rarely need it by hand. |
-| `*.sha256` | A checksum for each file |
+| `sentinel-framework-<version>.zip` | The Sentinel framework: just the `[sentinel_framework]` folder, signed. Sentinel Host downloads it for you; to install it by hand, unzip it into your server's `resources` folder. |
 
 Sentinel Host has everything built in: Node.js, the panel, and its own database. Nothing else needs
 to be installed.
@@ -176,33 +175,20 @@ updates the service (Windows asks for permission).
 **The framework:** new servers always get the latest release. To update an existing server by hand:
 
 1. Stop the server and back it up (**Backups → Back up now**) and back up its database.
-2. Download `sentinel-framework-<version>.zip` and check it (see the next section).
-3. Copy the zip's `files/resources/[sentinel_framework]` over the server's
-   `resources/[sentinel_framework]`, and its `sentinel-release.json` next to `server.cfg`.
+2. Download `sentinel-framework-<version>.zip` from this page.
+3. Unzip it into the server's `resources` folder, replacing the old `[sentinel_framework]`.
 4. Start the server and check the console for override warnings (renamed settings).
 
 Your `sentinel_config` overrides aren't in the zip, so they're never overwritten.
 
 ## Checking a download is genuine
 
-Sentinel Host checks every framework download automatically: the file must match its published
-SHA-256, and its contents must be signed by the official Sentinel release key. Anything changed,
-added or unsigned is refused before it's installed.
+Sentinel Host checks every framework download automatically: its contents must be signed by the
+official Sentinel release key (the key id is in each release's notes). Anything changed, added or
+unsigned is refused before it's installed.
 
-To check a file by hand, compare its SHA-256 with the `.sha256` file and the release notes:
-
-```powershell
-# Windows (PowerShell)
-Get-FileHash .\SentinelHost.exe -Algorithm SHA256
-```
-```bash
-# Linux
-sha256sum -c SentinelHost-linux-x64.sha256
-```
-
-The release key's id is printed in every release's notes. Only download from this page or through
-Sentinel Host itself. Copies from anywhere else may be tampered with, and redistributing them
-isn't allowed.
+Only download Sentinel from this page or through Sentinel Host itself. Copies from anywhere else may
+be tampered with, and redistributing them isn't allowed.
 
 ## Backups
 
@@ -218,7 +204,7 @@ with its own tools (`pg_dump`, `mysqldump`).
 |---|---|
 | SmartScreen blocks the exe | **More info → Run anyway**. The exe isn't code-signed yet. |
 | "Port 40200 is already in use" | Something else uses the panel port. Close it, or change `panelPort` in `config.json` in the data folder. |
-| New server can't find a framework release | Check the computer can reach github.com. Or choose **Use a folder on this computer** and point it at an unzipped `files/resources` folder from the release zip. |
+| New server can't find a framework release | Check the computer can reach github.com. Or unzip the release zip somewhere, choose **Use a folder on this computer**, and point it at the unzipped folder. |
 | "failed its signature check" | The download was damaged or tampered with, so it wasn't installed. Try again; if it keeps failing, report it. |
 | The framework won't start: license | Check **License** in the panel. Each key's production and development slots lock to the first server that uses them. |
 | Players can't connect | Forward 30120 TCP **and** UDP. Keep the connect hostname **DNS only** in Cloudflare. |
