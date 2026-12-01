@@ -51,8 +51,9 @@ to be installed.
 - A **FiveM server license key** (`cfxk_…`) from [portal.cfx.re](https://portal.cfx.re). It's free.
 - A **Sentinel license key** (`SNTL-…`) to run the Sentinel framework. See [below](#your-sentinel-license-key).
   Other server types (default FiveM, recipes, imported servers) don't need one.
-- A database for the framework: MySQL/MariaDB (recommended), PostgreSQL, MongoDB, or built-in JSON
-  files for testing. The New server wizard can find a local MySQL/MariaDB for you.
+- **No database to install.** Sentinel Host has PostgreSQL built in and gives each framework server its
+  own database automatically. (You can point a server at your own PostgreSQL, MySQL/MariaDB or
+  MongoDB instead; see [Customizing](#customizing-the-framework).)
 - Ports for players: **30120** TCP and UDP (and one more per extra server) forwarded to the computer.
 
 ## Install on Windows
@@ -89,10 +90,10 @@ chmod +x SentinelHost-linux-x64
 3. **Sentinel framework:** leave **Download the latest release** selected. Sentinel Host downloads
    the framework from this page, **checks its signature**, and installs it into the server. Tick
    *Include beta releases* to get betas.
-4. **Database:** point it at your MySQL/MariaDB (or let the wizard detect a local one).
-5. **Review → Create.** Sentinel Host installs the recommended FiveM build, the framework and a
-   `server.cfg`, then starts the server.
-6. Enter your **Sentinel license key** under **License** in the panel (the server won't start the
+4. **Review → Create.** Sentinel Host installs the recommended FiveM build, the framework and a
+   `server.cfg`, creates the server's database in its built-in PostgreSQL, then starts the server.
+   There's no database step: it's all automatic.
+5. Enter your **Sentinel license key** under **License** in the panel (the server won't start the
    framework without a valid key).
 
 Then connect in FiveM with `connect <your-ip>:30120` (or your domain).
@@ -131,6 +132,8 @@ return {
   music or videos). Set your community's name, links, logo and loading-screen media with overrides
   and your own files.
 - Keys, tokens and passwords go in `server.cfg` convars, never in config files.
+- **Using your own database:** add `set sentinel_db_uri "postgres://user:pass@host:5432/db"` (or a
+  `mysql://` / `mongodb://` address) to `server.cfg`. Sentinel Host then leaves the database to you.
 - In Sentinel Host, **Configure** on a server edits common settings with forms, and **Files** edits
   anything else.
 
@@ -204,9 +207,10 @@ isn't allowed.
 ## Backups
 
 Each server's **Backups** page makes ZIP backups now or on a schedule, checks them, and restores
-them. Backups contain the server's **files only**. Back up your MySQL/MariaDB database separately
-(for example with `mysqldump`) and keep the two together. Sentinel Host's own database is in its data
-folder (`data/postgres`); back that up too.
+them. Backups contain the server's **files only**. The framework's data (players, money, vehicles…)
+lives in Sentinel Host's built-in PostgreSQL, in its data folder (`data/postgres`), so back that
+folder up too, for example while Sentinel Host is stopped. If you use your own database, back it up
+with its own tools (`pg_dump`, `mysqldump`).
 
 ## Troubleshooting
 
